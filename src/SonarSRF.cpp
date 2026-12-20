@@ -38,7 +38,7 @@ void SonarSRF::begin(void)
 /// </summary>
 /// <param name="command">SRF Command</param>
 /// <param name="addressRegister">SRF Location 0</param>
-void SonarSRF::write(unsigned int command, unsigned int addressRegister)
+uint8_t SonarSRF::write(unsigned int command, unsigned int addressRegister)
 {
     Wire.beginTransmission(_address); // Start I2C transmission
     Wire.write((uint8_t)(addressRegister));
@@ -51,7 +51,7 @@ void SonarSRF::write(unsigned int command, unsigned int addressRegister)
             Wire.write(_rangeLocation); // SRF Location 2
         }
     }
-    Wire.endTransmission(); // End I2C transmission
+    return Wire.endTransmission(); // End I2C transmission
 }
 
 /// <summary>
@@ -106,7 +106,11 @@ void SonarSRF::writeAddress(unsigned int newAddress)
 /// <param name="length">Expected length of the data</param>
 int SonarSRF::read(unsigned int command, unsigned int length)
 {
-    write(0x00, command);
+    if (write(0x00, command) != 0)
+    {
+        return -1;
+    }
+
     uint8_t received = Wire.requestFrom(_address, (uint8_t)(length)); // Request length bytes
     if (received != length)
     {
@@ -116,7 +120,13 @@ int SonarSRF::read(unsigned int command, unsigned int length)
     int res = 0; // Read the bytes, and combine them into one int
     for (; length > 0; length--)
     {
-        res += Wire.read() << (8 * (length - 1));
+        int value = Wire.read();
+        if (value < 0)
+        {
+            return -1;
+        }
+
+        res += value << (8 * (length - 1));
     }
 
     return res;
