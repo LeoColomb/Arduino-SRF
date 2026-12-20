@@ -107,9 +107,13 @@ void SonarSRF::writeAddress(unsigned int newAddress)
 int SonarSRF::read(unsigned int command, unsigned int length)
 {
     write(0x00, command);
-    Wire.requestFrom(_address, (uint8_t)(length)); // Request length bytes
-    while (Wire.available() < length); // Wait for result while bytes available
-    int res; // Read the bytes, and combine them into one int
+    uint8_t received = Wire.requestFrom(_address, (uint8_t)(length)); // Request length bytes
+    if (received != length)
+    {
+        return -1;
+    }
+
+    int res = 0; // Read the bytes, and combine them into one int
     for (; length > 0; length--)
     {
         res += Wire.read() << (8 * (length - 1));
