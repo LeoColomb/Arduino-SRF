@@ -1,7 +1,7 @@
 //
 // SonarSRF08
 // Arduino Library for controlling SRF sonar sensors
-// http://www.arduino.cc/playground/Main/SonarSrf08
+// https://www.arduino.cc/playground/Main/SonarSrf08
 //
 // MIT License
 // Copyright(c) 2009 Zach Foresta
@@ -15,10 +15,10 @@
 #define MAIN_08_ADDRESS (0xF8 >> 1)
 
 // Setup Analogue Gain
-// http://www.robot-electronics.co.uk/htm/srf08tech.html section "Analogue Gain"
+// https://www.robot-electronics.co.uk/htm/srf08tech.html section "Analogue Gain"
 #define GAIN_REGISTER 0x09
 // Setup Range Location
-// http://www.robot-electronics.co.uk/htm/srf08tech.html section "Changing the Range"
+// https://www.robot-electronics.co.uk/htm/srf08tech.html section "Changing the Range"
 #define LOCATION_REGISTER 0x8C
 
 SonarSRF08 MainSonar(MAIN_08_ADDRESS, GAIN_REGISTER, LOCATION_REGISTER);
@@ -46,7 +46,7 @@ void distance(String reference, int sensorReading)
   Serial.println(unit);
 }
 
-// Print out distance
+// Check if sensor is connected
 void isConnected(String reference, int sensorSoft)
 {
   if (sensorSoft >= 0)

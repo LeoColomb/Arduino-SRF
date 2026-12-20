@@ -1,7 +1,7 @@
 //
 // SonarSRF
 // Arduino Library for controlling SRF sonar sensors
-// http://www.arduino.cc/playground/Main/SonarSrf08
+// https://www.arduino.cc/playground/Main/SonarSrf08
 //
 // MIT License
 // Copyright(c) 2009 Zach Foresta
