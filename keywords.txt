@@ -20,6 +20,7 @@ begin	KEYWORD2
 readRange	KEYWORD2
 readVersion	KEYWORD2
 readLuminosity	KEYWORD2
+readANN	KEYWORD2
 writeAddress	KEYWORD2
 
 #######################################

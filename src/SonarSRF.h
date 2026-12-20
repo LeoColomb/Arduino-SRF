@@ -43,7 +43,7 @@ public:
     uint16_t readRange(char unit = 'c', bool andStart = true);
     int8_t readVersion(void);
 protected:
-    void write(unsigned int command, unsigned int addressRegister = COMMAND_REGISTER);
+    uint8_t write(unsigned int command, unsigned int addressRegister = COMMAND_REGISTER);
     void writeUnit(char unit);
     int read(unsigned int command, unsigned int length);
     virtual void waitForCompletion(void);
