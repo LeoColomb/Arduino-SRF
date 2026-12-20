@@ -1,7 +1,7 @@
 //
 // SonarSRF10
 // Arduino Library for controlling SRF sonar sensors
-// http://www.arduino.cc/playground/Main/SonarSrf08
+// https://www.arduino.cc/playground/Main/SonarSrf08
 //
 // MIT License
 // Copyright(c) 2009 Zach Foresta
@@ -38,7 +38,7 @@ void distance(String reference, int sensorReading)
   Serial.println(unit);
 }
 
-// Print out distance
+// Check if sensor is connected
 void isConnected(String reference, int sensorSoft)
 {
   if (sensorSoft >= 0)
